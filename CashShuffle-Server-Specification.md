@@ -1,13 +1,13 @@
 ## General
 
-The server should support TLSv1.2 between the client and server and use the following protobuf [specification](https://github.com/cashshuffle/cashshuffle/blob/master/message/message.pb.go) for messages. It should only receive messages of the `Packets` type. 
+The server should support TLSv1.2 between the client and server and use the following [protobuf specification](https://github.com/cashshuffle/cashshuffle/blob/master/message/message.pb.go) for messages. It should only receive messages of the `Packets` type.
 
 ## Message structure
 
 Message have 3 parts.
-1. Magic prefix `0x42bcc32669467873`
-2. 4-bytes specifying the length of the message in bytes in big endian order 
-3. The message itself according to protobuf specification 
+1. Magic prefix `0x42bcc32669467873`.
+2. 4-bytes specifying the length of the message in bytes in big endian order.
+3. The message itself according to protobuf specification.
 
 ## Entering a Shuffle
 
@@ -28,7 +28,7 @@ If all is well with the verification key, the server should send back an empty m
 
 ```python
 packet {
-  session: "some session NUID"
+  session: "some session UUID"
   number: number_in_the_pool
 } 
 ```
@@ -60,25 +60,25 @@ packet {
 
 ## Player messaging
 
-After the client is registered as a player (it has a session nuid and number in the pool)
+After the client is registered as a player (it has a session UUID and number in the pool)
 it switches to game mode and can send/receive messages. There are two types of messages `broadcast` and 
 `unicast`. `broadcast` messages are for everyone in the pool and `unicast` messages are only from one player to another.
 
-Every time the server accepts a message from the client it should check:
+Every time the server accepts a message from the client it should check if it has:
 
-- if the message has a valid session nuid
-- if the message has a valid verification key
-- if the message has a valid number
-- if the message has a valid 'from_key' field
-- if the message has a valid or null 'to_key' field
+- A valid session UUID.
+- A valid verification key.
+- A valid player number.
+- A valid `from_key` field.
+- A valid or null `to_key` field.
 
-If the message has a null value for 'to_key' field, it means that it should be broadcast to every pool member
-If the message does not have a null value for 'to_key' is should be unicast to the specified player.
+If the message has a null value for `to_key` field, it means that it should be broadcast to every pool member
+If the message does not have a null value for `to_key` it should be unicast to the specified player.
 
 ## Blame messages
 
 In the blame phase, players can exclude unreliable players from the pool.
-If server got N-1 messages from players to exclude a player with verification key `excluded_key` then the player with this verification key should be excluded. The message should be in the following form:
+If server got `N-1` messages from players to exclude a player with verification key `excluded_key` then the player with this verification key should be excluded. The message should be in the following form:
 
 ```python
 packet {
@@ -102,13 +102,13 @@ packet {
 
 ## Losing the connection
 
-If one of the players closes their connection during a round of cash shuffling, players should begin a new round without the missing player.
+If one of the players closes their connection during a round of shuffling, players should begin a new round without the missing player.
 
 The server should send the new round message to remaining participants. 
 
 ```python
 packet {
-  session: "some session NUID"
+  session: "some session UUID"
   number: number_in_the_pool
   message:{
     str: "New round"
