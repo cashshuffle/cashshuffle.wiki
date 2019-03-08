@@ -1,5 +1,3 @@
-# CashShuffle Server Specification
-
 ## General
 
 The server should support TLSv1.2 between the client and server and use the following [protobuf specification](https://github.com/cashshuffle/cashshuffle/blob/master/message/message.pb.go) for messages. It should only receive messages of the `Packets` type.
