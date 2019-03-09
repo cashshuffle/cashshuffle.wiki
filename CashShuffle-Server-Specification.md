@@ -11,7 +11,7 @@ Message have 3 parts.
 
 ## Entering a Shuffle
 
-After the SSL connection is established, the client should send the server a message containing only the `verification key` of the player and the and desired amount to shuffle in satoshis. This message should be unsigned.
+After the SSL connection is established, the client should send the server a message containing only the `verification key` of the player and the desired amount to shuffle in satoshis, the type of shuffle and the protocol version. This message should be unsigned.
 
 ```python
 packet {
@@ -19,7 +19,9 @@ packet {
     key: "verification key value"
   }
   registration: {
-   amount: value_in_satoshis
+    amount: value_in_satoshis,
+    type: shuffle_type,
+    version: shuffle_version
   }
 } 
 ```
