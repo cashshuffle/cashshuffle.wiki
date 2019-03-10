@@ -19,19 +19,19 @@ packet {
     key: "verification key value"
   }
   registration: {
-    amount: value_in_satoshis,
-    type: shuffle_type,
+    amount:  value_in_satoshis,
+    type:    shuffle_type,
     version: shuffle_version
   }
 } 
 ```
 
-If all is well with the verification key, the server should send back an empty message with a session value and the player's number in the pool.
+If all is well with the verification key, the server should send back an simple message with a session value and the player's number in the pool.
 
 ```python
 packet {
-  session: "some session UUID"
-  number: number_in_the_pool
+  session: some_UUID
+  number:  number_in_pool
 } 
 ```
 
@@ -49,7 +49,15 @@ packet {
 
 ## Forming the pool
 
-The server should be able to form the pools of a players of fixed size `N`. Every player who sends a proper entering message should be added to the current pool. After the pool reaches its limit (`N`) it should broadcast the announcement message to all pool participants.
+The server forms pools of a fixed size `N`. Every player who sends a proper entering message should be added to the current pool and receive a confirmation as above. As long as the pool is not yet full, the server should also broadcast a simple message with the new player's number to all players in the pool,  including the new player.
+
+```python
+packet {
+  number: new_player_number_in_pool
+} 
+```
+
+After the pool reaches its limit (`N`), instead of the new player broadcast, the server should broadcast an announcement message to all pool participants.
 
 ```python
 packet {
