@@ -80,7 +80,7 @@ Every time the server accepts a message from the client it should check if it ha
 - A valid verification key.
 - A valid player number.
 - A valid `from_key` field.
-- A valid or null `to_key` field.
+- A valid or null `to_key` field where `to_key` must be in the same pool.
 
 If the message has a null value for `to_key` field, it means that it should be broadcast to every pool member
 If the message does not have a null value for `to_key` it should be unicast to the specified player.
