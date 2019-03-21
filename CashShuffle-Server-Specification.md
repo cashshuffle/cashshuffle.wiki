@@ -112,19 +112,7 @@ packet {
 
 ## Losing the connection
 
-If one of the players closes their connection during a round of shuffling, players should begin a new round without the missing player.
-
-The server should wait until it has a message for the dropped user and then broadcast a new round message to remaining participants. 
-
-```python
-packet {
-  session: "some session UUID"
-  number: number_in_the_pool
-  message:{
-    str: "New round"
-  }  
-} 
-```
+If one of the players closes their connection during a round of shuffling then the shuffle is terminated and a new shuffle should be initiated by reconnecting to the server.
 
 ## Exiting from the Shuffle
 
